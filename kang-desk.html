@@ -1,35 +1,367 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>全球金融数据可视化界面｜作品展示</title>
-<style>
-:root{color-scheme:dark;--bg:#080e18;--panel:#101b29;--line:#223248;--ink:#e7edf5;--dim:#8d9cb1;--cyan:#6bc9e7;--up:#f47378;--down:#4bc3a1}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:13px}button,a{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 22px;border-bottom:1px solid var(--line);background:#0e1724}.brand{display:flex;align-items:center;gap:10px}.mark{display:grid;place-items:center;width:38px;height:38px;border-radius:9px;background:var(--cyan);color:#0d2331;font-size:22px;font-weight:900}.title{font-size:20px;letter-spacing:-.5px;font-weight:850}.title small{font-size:10px;color:var(--dim);font-weight:500;letter-spacing:1px;margin-left:8px}.subtitle{font-size:11px;color:var(--dim);margin-top:3px}.righthead{display:flex;gap:13px;align-items:center}.preview-label{color:#bad4e5;border:1px solid var(--line);padding:7px 10px;border-radius:6px;white-space:nowrap}.back{color:var(--cyan);text-decoration:none;white-space:nowrap}.workspace{max-width:1500px;margin:auto;padding:17px 22px 24px}.indices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:12px}.idx{border:1px solid var(--line);background:var(--panel);border-radius:7px;padding:10px 12px;text-align:left;color:var(--ink);min-width:0}.idx.active{border-color:var(--cyan);background:#142534}.idx-name{font-size:11px;color:#c4cede;display:block}.idx strong{display:block;font-size:21px;margin:3px 0 4px;letter-spacing:-.4px}.up{color:var(--up)}.down{color:var(--down)}.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.45fr);gap:12px;align-items:start}.column{display:grid;gap:12px;min-width:0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:7px;overflow:hidden;min-width:0}.panel-head{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}.panel-title{font-size:13px;font-weight:750;min-width:0}.panel-title:before{content:"";display:inline-block;vertical-align:1px;background:var(--cyan);width:6px;height:6px;border-radius:50%;margin-right:7px}.hint{color:var(--dim);font-size:11px}.chart-wrap{padding:8px 11px 5px}.chart{display:block;width:100%;height:205px}.periods{display:flex;gap:4px;flex-wrap:wrap}.periods button,.toggle{padding:4px 7px;border:1px solid var(--line);border-radius:3px;background:#142233;color:#a7b8cb;font-size:11px;white-space:nowrap}.periods button.active,.toggle.active{color:var(--cyan);border-color:#436d8d;background:#1a3448}.heatmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:10px}.heat{border:1px solid #ffffff10;text-align:left;padding:9px 8px;min-height:52px;color:#fff;border-radius:3px;overflow:hidden}.heat.active{outline:2px solid #cdeaf3;outline-offset:-2px}.heat b{display:block;margin-top:5px;font-size:13px}.heat span{font-size:11px}.heat-legend{padding:0 11px 9px;display:flex;justify-content:space-between;gap:8px;color:var(--dim);font-size:11px}.market{padding:12px}.market-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;text-align:center}.market-nums strong{font-size:22px;display:block;margin-bottom:2px}.market-nums span{font-size:11px;color:var(--dim)}.breadth{display:flex;margin:12px 0 8px;overflow:hidden;height:7px;border-radius:4px;gap:2px}.breadth i:nth-child(1){background:var(--up);flex:3}.breadth i:nth-child(2){background:#6c7a91;flex:.2}.breadth i:nth-child(3){background:var(--down);flex:1.7}.breadth-note{font-size:11px;color:var(--dim);display:flex;justify-content:space-between}.rows{display:grid}.stock-row{display:grid;grid-template-columns:1.1fr .8fr .7fr;gap:8px;padding:10px 12px;border:0;border-bottom:1px solid #223248a6;background:transparent;color:var(--ink);width:100%;text-align:left;align-items:center}.stock-row.header{color:var(--dim);font-size:11px;background:#121f30}.stock-row:last-child{border-bottom:0}.stock-row:not(.header):hover,.stock-row.active{background:#1b3042}.stock-row>span:not(:first-child){text-align:right}.stock-row strong{font-size:12px;display:block}.stock-row small{color:var(--dim);font-size:10px}.flow-list{display:grid;gap:11px;padding:12px}.flow-item{display:grid;grid-template-columns:70px 1fr 47px;gap:7px;align-items:center;font-size:11px}.flowbar{height:7px;background:#26374a;border-radius:2px;overflow:hidden}.flowbar i{height:100%;display:block;border-radius:2px;background:#d66a72}.flow-item strong{text-align:right;color:var(--up)}.note{color:var(--dim);font-size:11px;line-height:1.55;margin:12px 1px 0}.sector-detail{padding:9px 11px 11px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;color:#c7d3df}.sector-detail strong{color:var(--cyan)}.kline{height:190px}.inline-note{font-size:11px;color:var(--dim)}@media(max-width:860px){.board{grid-template-columns:minmax(0,1fr) minmax(210px,.5fr)}.workspace{padding:10px}.title small{display:none}.chart{height:175px}.kline{height:165px}.heat{min-height:46px}.righthead{gap:8px}header{padding:12px}.idx strong{font-size:17px}.heatmap{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:580px){header{flex-wrap:wrap}.righthead{width:100%;justify-content:space-between}.board{grid-template-columns:1fr}.indices{grid-template-columns:repeat(2,minmax(0,1fr))}.heatmap{grid-template-columns:repeat(4,minmax(0,1fr))}.chart{height:180px}.panel-head{flex-wrap:wrap}}body.preview .back{display:none}body.preview .workspace{padding:8px}body.preview header{padding:8px}body.preview .mark{height:28px;width:28px;font-size:16px}body.preview .title{font-size:14px}body.preview .subtitle{display:none}body.preview .preview-label{font-size:9px;padding:4px}body.preview .indices{margin-bottom:7px;gap:4px}body.preview .idx{padding:5px 7px}body.preview .idx strong{font-size:15px;margin:2px 0}body.preview .board{grid-template-columns:minmax(0,1fr) minmax(140px,.48fr);gap:6px}body.preview .column{gap:6px}body.preview .panel-head{padding:6px}body.preview .panel-title{font-size:10px}body.preview .hint{font-size:9px}body.preview .chart{height:96px}body.preview .heatmap{grid-template-columns:repeat(4,minmax(0,1fr));padding:5px;gap:2px}body.preview .heat{min-height:35px;padding:4px}body.preview .heat span,body.preview .heat b{font-size:9px}body.preview .heat b{margin-top:2px}body.preview .market{padding:6px}body.preview .market-nums strong{font-size:15px}body.preview .stock-row{padding:5px 6px;font-size:10px;gap:3px}body.preview .stock-row strong{font-size:10px}body.preview .stock-row small{font-size:8px}body.preview .periods button{font-size:9px;padding:2px 3px}body.preview .sector-detail,body.preview .heat-legend{font-size:9px;padding:5px}body.preview .idx-name{font-size:10px}body.preview .note{margin-top:8px}
-</style></head><body>
-<header><div class="brand"><div class="mark">康</div><div><div class="title">全球金融数据可视化界面 <small>GLOBAL FINANCIAL DATA</small></div><div class="subtitle">全球指数 · 板块资金 · 市场统计 · 技术分析</div></div></div><div class="righthead"><span class="preview-label">作品展示 · 模拟数据</span><a class="back" href="./#portfolio">返回作品集</a></div></header>
-<main class="workspace"><section class="indices" id="indices" aria-label="指数切换"></section><div class="board"><div class="column">
-<section class="panel"><div class="panel-head"><div class="panel-title" id="minute-title">大盘分时 · 上证指数</div><span class="hint">点击上方指数切换</span></div><div class="chart-wrap"><canvas id="minute" class="chart" aria-label="指数模拟分时走势"></canvas></div></section>
-<section class="panel"><div class="panel-head"><div class="panel-title">板块全景热力图</div><div class="periods" id="heat-tabs"><button type="button" data-mode="pct" class="active">涨跌幅</button><button type="button" data-mode="flow">主力净流入</button></div></div><div class="heatmap" id="heatmap"></div><div class="heat-legend"><span>绿色：下跌 / 流出</span><span>红色：上涨 / 流入</span></div><div class="sector-detail" id="sector-detail"></div></section>
-<section class="panel"><div class="panel-head"><div class="panel-title" id="k-title">技术面 · K线</div><div class="periods" id="periods"><button data-p="5" type="button">5分</button><button data-p="15" type="button">15分</button><button data-p="D" class="active" type="button">日线</button><button data-p="W" type="button">周线</button></div></div><div class="chart-wrap"><canvas id="kline" class="chart kline" aria-label="自选股示例K线"></canvas></div></section>
-</div><aside class="column"><section class="panel"><div class="panel-head"><div class="panel-title">全市场统计</div><span class="hint">示例</span></div><div class="market"><div class="market-nums"><div><strong class="up">3,128</strong><span>上涨</span></div><div><strong>128</strong><span>平盘</span></div><div><strong class="down">1,894</strong><span>下跌</span></div></div><div class="breadth"><i></i><i></i><i></i></div><div class="breadth-note"><span>涨停 78</span><span>跌停 12</span></div></div></section>
-<section class="panel"><div class="panel-head"><div class="panel-title">自选股监控</div><span class="hint">联动K线</span></div><div class="rows" id="watchlist"></div></section>
-<section class="panel"><div class="panel-head"><div class="panel-title">板块资金排行</div><span class="hint">模拟净流入</span></div><div class="flow-list" id="flows"></div></section>
-</aside></div><p class="note">基于原「全球金融数据可视化界面」核心模块的精简展示，数值及走势均为合成演示数据，不连接真实行情接口，也不提供交易或投资建议。</p></main>
+<!DOCTYPE html>
+<html data-page-node-id="VpqWX1zNILYCKpUpP7841z" lang="zh-CN"><head data-page-node-id="ZDNCNQRqvf3eFeRvcvMRDv">
+<meta data-page-node-id="92bY6v6KpDwAxFEpA8AShF" charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta data-page-node-id="Kh2mKB9OnK9Izk0XTK50LB" name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-page-node-id="tmwouP9gwl08YG4CvEsQyQ" data-pnid-children="4EoxfTN6tvctH7h9jHPE0v">全球金融数据可视化界面 · GLOBAL FINANCIAL DATA</title>
+<link data-page-node-id="uYJqh9bOUNMUrxCC1djlbN" rel="stylesheet" href="style.css?v=20261231a">
 <script>
-if(new URLSearchParams(location.search).has('preview'))document.body.classList.add('preview');
-const indices=[['上证指数','000001.SH',3376.42,.68],['深证成指','399001.SZ',10532.8,.92],['创业板指','399006.SZ',2172.15,1.26],['科创50','000688.SH',1008.72,-.35]];
-const sectors=[['通信',3.24,24.8],['半导体',2.81,19.6],['人工智能',2.2,15.2],['电力设备',1.64,10.4],['电子',1.32,8.6],['银行',.48,3.9],['汽车',-.36,-1.3],['医药',-.65,-3.5],['传媒',1.83,7.4],['有色金属',.72,4.3],['消费',-.92,-4.2],['地产',-1.8,-8.6]];
-const stocks=[['示例 A','DEMO-A',38.52,2.18],['示例 B','DEMO-B',24.71,1.34],['示例 C','DEMO-C',56.28,-.62],['示例 D','DEMO-D',18.63,.86],['示例 E','DEMO-E',42.08,-1.21]];
-let idx=0,sector=0,stock=0,mode='pct',period='D';const $=id=>document.getElementById(id);const pct=v=>(v>=0?'+':'')+v.toFixed(2)+'%';const cls=v=>v>=0?'up':'down';const money=v=>(v>=0?'+':'')+v.toFixed(1)+'亿';
-function renderIndices(){$('indices').innerHTML=indices.map((d,i)=>'<button type="button" class="idx '+(i===idx?'active':'')+'" data-i="'+i+'"><span class="idx-name">'+d[0]+'</span><strong class="'+cls(d[3])+'">'+d[2].toFixed(2)+'</strong><span class="'+cls(d[3])+'">'+pct(d[3])+'</span></button>').join('');$('minute-title').textContent='大盘分时 · '+indices[idx][0];drawMinute()}
-function renderHeat(){$('heatmap').innerHTML=sectors.map((d,i)=>{let n=mode==='pct'?d[1]:d[2];let a=Math.min(1,Math.abs(n)/(mode==='pct'?3.5:25));return '<button type="button" data-i="'+i+'" class="heat '+(i===sector?'active':'')+'" style="background:'+(n>=0?'rgba(178,48,65,'+(.32+a*.66)+')':'rgba(23,139,104,'+(.36+a*.62)+')')+'"><span>'+d[0]+'</span><b>'+(mode==='pct'?pct(n):money(n))+'</b></button>'}).join('');let d=sectors[sector];$('sector-detail').innerHTML='<strong>板块聚焦 · '+d[0]+'</strong><span class="'+cls(d[1])+'">'+pct(d[1])+'　净流入 '+money(d[2])+'</span>';document.querySelectorAll('#heat-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode))}
-function renderStocks(){$('watchlist').innerHTML='<div class="stock-row header"><span>监控对象</span><span>示例价格</span><span>涨跌幅</span></div>'+stocks.map((d,i)=>'<button type="button" class="stock-row '+(stock===i?'active':'')+'" data-i="'+i+'"><span><strong>'+d[0]+'</strong><small>'+d[1]+'</small></span><span>'+d[2].toFixed(2)+'</span><span class="'+cls(d[3])+'">'+pct(d[3])+'</span></button>').join('');$('k-title').textContent='技术面 · K线 · '+stocks[stock][0];document.querySelectorAll('#periods button').forEach(b=>b.classList.toggle('active',b.dataset.p===period));drawK()}
-function renderFlows(){$('flows').innerHTML=sectors.slice().sort((a,b)=>b[2]-a[2]).slice(0,5).map(d=>'<div class="flow-item"><span>'+d[0]+'</span><div class="flowbar"><i style="width:'+Math.round(d[2]/25*100)+'%"></i></div><strong>'+d[2].toFixed(1)+'亿</strong></div>').join('')}
-function chartSetup(id){let c=$(id),w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;let dpr=Math.min(devicePixelRatio||1,2);c.width=w*dpr;c.height=h*dpr;let g=c.getContext('2d');g.scale(dpr,dpr);return {g,w,h}}
-function grid(g,w,h,labels){let left=37,top=8,bot=h-20,right=w-5;g.font='10px sans-serif';g.fillStyle='#8d9cb1';g.strokeStyle='#25364a';g.lineWidth=1;for(let i=0;i<=4;i++){let y=top+(bot-top)*i/4;g.beginPath();g.moveTo(left,y);g.lineTo(right,y);g.stroke();if(labels)g.fillText(labels[i],0,y+4)}for(let i=0;i<=4;i++){let x=left+(right-left)*i/4;g.beginPath();g.moveTo(x,top);g.lineTo(x,bot);g.stroke()}return{left,top,bot,right}}
-function drawMinute(){let c=chartSetup('minute');if(!c)return;let {g,w,h}=c,d=indices[idx],range=d[2]*.016;let {left,top,bot,right}=grid(g,w,h,Array.from({length:5},(_,i)=>(d[2]+range*(.5-i/4)).toFixed(0)));let pts=Array.from({length:80},(_,i)=>{let t=i/79,trend=(d[3]>=0?1:-1)*(.2+.5*t),noise=.16*Math.sin(i*.34+idx)+.09*Math.sin(i*1.7+idx*2);return [left+(right-left)*t,top+(bot-top)*(.64-trend+noise)]});g.beginPath();g.moveTo(pts[0][0],bot);pts.forEach(p=>g.lineTo(...p));g.lineTo(pts.at(-1)[0],bot);g.closePath();let fill=g.createLinearGradient(0,top,0,bot);fill.addColorStop(0,'#53bddb40');fill.addColorStop(1,'#53bddb03');g.fillStyle=fill;g.fill();g.beginPath();pts.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.strokeStyle='#67c5e6';g.lineWidth=1.6;g.stroke();g.fillStyle='#8d9cb1';['09:30','10:30','11:30','14:00','15:00'].forEach((t,i)=>g.fillText(t,Math.min(right-28,left+(right-left)*i/4),h-5))}
-function drawK(){let c=chartSetup('kline');if(!c)return;let {g,w,h}=c,base=stocks[stock][2],offset=['5','15','D','W'].indexOf(period),series=Array.from({length:38},(_,i)=>{let change=(Math.sin(i*.29+stock)+i*.045+Math.sin(i*1.4+offset)*.22)*base*.035;let o=base-base*.04+change,c=o+Math.sin(i*2.1+stock+offset)*base*.013;return[o,c,Math.max(o,c)+base*.009,Math.min(o,c)-base*.009]});let hi=Math.max(...series.map(a=>a[2]))*1.01,lo=Math.min(...series.map(a=>a[3]))*.99,{left,top,bot,right}=grid(g,w,h,Array.from({length:5},(_,i)=>(hi-(hi-lo)*i/4).toFixed(1))),y=v=>top+(hi-v)/(hi-lo)*(bot-top),step=(right-left)/series.length;series.forEach((a,i)=>{let x=left+step*(i+.5);g.strokeStyle=g.fillStyle=a[1]>=a[0]?'#f47378':'#4bc3a1';g.lineWidth=1;g.beginPath();g.moveTo(x,y(a[2]));g.lineTo(x,y(a[3]));g.stroke();g.fillRect(x-step*.30,Math.min(y(a[0]),y(a[1])),step*.60,Math.max(2,Math.abs(y(a[0])-y(a[1]))))});g.fillStyle='#8d9cb1';['前段','中段','近期'].forEach((t,i)=>g.fillText(t,Math.min(right-25,left+(right-left)*i/2),h-5))}
-$('indices').onclick=e=>{let b=e.target.closest('button[data-i]');if(b){idx=Number(b.dataset.i);renderIndices()}};
-$('heatmap').onclick=e=>{let b=e.target.closest('button[data-i]');if(b){sector=Number(b.dataset.i);renderHeat()}};
-$('heat-tabs').onclick=e=>{let b=e.target.closest('button[data-mode]');if(b){mode=b.dataset.mode;renderHeat()}};
-$('watchlist').onclick=e=>{let b=e.target.closest('button[data-i]');if(b){stock=Number(b.dataset.i);renderStocks()}};
-$('periods').onclick=e=>{let b=e.target.closest('button[data-p]');if(b){period=b.dataset.p;renderStocks()}};
-renderIndices();renderHeat();renderStocks();renderFlows();new ResizeObserver(()=>{drawMinute();drawK()}).observe(document.querySelector('.workspace'));
-</script></body></html>
+/* 防缓存说明：所有静态资源均带 ?v=20261231a 版本号，页面顶部已声明 no-cache，
+   浏览器会按新 URL 请求最新文件，无需强制 reload（强制 reload 在预览沙箱中会导致白屏）。 */
+</script>
+</head>
+<body data-page-node-id="Wzx35DMQFJ417oun4I19Zc">
+
+<header data-page-node-id="8QMysvPqzyXFbNL2XOXI3g" class="topbar">
+  <div data-page-node-id="xxcnO8ZLajABFFUVg9Yr6W" class="brand">
+    <div data-page-node-id="zYb39y5OWkthkvuPmJNHPP" class="brand-mark">康</div>
+    <div data-page-node-id="49NOpy8goYJGFv4npl312X" class="brand-text">
+      <div data-page-node-id="kBP1Skk2RNcrx0d1U0bNbB" class="brand-title">全球金融数据可视化界面 <span data-page-node-id="BZmbmmBqKo8hJUVj2todv4">GLOBAL FINANCIAL DATA</span></div>
+      <div data-page-node-id="VoO2gW0Gr4uypeSAYtU7mI" class="brand-sub">全球指数 · 全市场可视化 · 板块资金 · 策略信号 · 资讯聚合</div>
+    </div>
+  </div>
+  <div data-page-node-id="TDOWWcTThZiwdVyt9zSsyu" class="topbar-mid">
+    <div data-page-node-id="jBU0pKcBelqSD2OHvqDERq" class="stat-chip" title="日/周/月K线与收盘快照的基准交易日（最近已收盘日）；盘中实时行情见右侧「实时行情」"><label data-page-node-id="JM14LCfYGaerYpeva2g2ic">K线基准日</label><b data-page-node-id="Heh9bTKEeLQifT4prhYc4B" id="tradeDate">--</b></div>
+    <div data-page-node-id="kzWnkk32zViGhvReknss5o" class="stat-chip"><label data-page-node-id="MeYbu8P8jL31ETRwn9aS5E">数据服务</label><b data-page-node-id="7r40bfhJoGgPJ816enwR8x">多源行情快照</b></div>
+    <div data-page-node-id="zZrpgJ5xaI3H9iiZiDjqu7" class="stat-chip"><label data-page-node-id="vDFaqAuaRiMJeGstyNyDOi">市场状态</label><b data-page-node-id="LIaiY86cTm673ksleUSggD" class="tag-closed" id="marketStatus">● 检测中</b></div>
+    <div data-page-node-id="kQd0pVn2XaLm8Rt5Yb3fWzC" class="stat-chip" title="实时行情来自新浪财经，经本地看板服务 refresh_server.py 代理；盘中每小时自动刷新、收盘后定格"><label data-page-node-id="hR2s9KqP1mTv6XyA8bD4cEf">快照时间</label><b data-page-node-id="gS5t7YbN2kLm9PqR4wX6dZa" id="liveStamp">未连接</b></div>
+  </div>
+  <div data-page-node-id="uxbMAY2CLrL2em30kcdduP" class="clock-wrap">
+    <div data-page-node-id="B2CcoFTnM4P0S3WEDfhzmR" class="clock" id="clock">--:--:--</div>
+    <div data-page-node-id="CtUAGCBa3yfgTMejCXEkOS" class="clock-date" id="clockDate">--</div>
+  </div>
+</header>
+
+<!-- 全球指数条（亚太 + 美股期货） -->
+<section data-page-node-id="hpeGgg800Mb0eWl2RoAbtB" class="global-strip">
+  <div data-page-node-id="ZRWdHqLsVUly6sLrVVZYZc" class="global-label">
+    <div data-page-node-id="3NwbV6nCuoCHWfBW2P1Hfk" class="gl-title">全球指数</div>
+    <div data-page-node-id="rkPDr2jpjkmTzHf0vVBD8L" class="gl-sub">GLOBAL<br data-page-node-id="XqSUGLtowe6x1Ds9zPtVSE">MARKETS</div>
+  </div>
+  <div data-page-node-id="xVqTbaHBHN4AGWT4ujHS97" class="global-cards" id="globalStrip"></div>
+</section>
+
+<!-- 宏观 · 数字资产条（外汇/债券/加密，单位与股指不同，口径逐项标注） -->
+<section class="macro-strip">
+  <div class="global-label">
+    <div class="gl-title">宏观·数字资产</div>
+    <div class="gl-sub">MACRO<br>CRYPTO</div>
+  </div>
+  <div class="macro-cards" id="macroStrip"></div>
+</section>
+
+<!-- 指数行情条 -->
+<section data-page-node-id="8t7pq2ayR8fvHuXwFYOqiz" class="index-strip" id="indexStrip"></section>
+
+<!-- 主体网格 -->
+<main data-page-node-id="ZL7o6GG836hhDstbE6SkIR" class="layout">
+
+  <!-- 左主区 -->
+  <div data-page-node-id="EBwKjsWOE6pLdCLCmjwXBm" class="col-main">
+
+    <!-- 大盘分时（跟随指数选择切换） -->
+    <section data-page-node-id="YSHqtbGER7m8eTdEvtvYV1" class="panel" id="panel-minute">
+      <div data-page-node-id="u6VGE9WeLObOQVlTl4bcdh" class="panel-head">
+        <div data-page-node-id="hD7igy0oJ9k1tN4cUElPlU" class="panel-title"><i data-page-node-id="jiwMD3LZCB5Ux0iQqO706q" class="dot red"></i>大盘分时 · <span data-page-node-id="jeOa1A349rNm8Bz9fDO7b5" id="minuteName">上证指数</span> <span data-page-node-id="fYJRsND93hB5WD832altQF" class="code" id="minuteCode">000001.SH</span></div>
+        <div data-page-node-id="F0unKPNsnHIpysgqWcxKh0" class="panel-tools">
+          <span data-page-node-id="hTVxFEwtEIk7AGabwl7aXV" class="quote-big" id="shQuote">--</span>
+          <span data-page-node-id="qL3m8VtYbN2kXpR7wZ4c9Da" class="live-badge" id="liveBadge" title="实时行情经本地看板服务代理推送；未启动服务时显示离线"><i></i><span id="liveBadgeText">静态展示</span></span>
+          <span data-page-node-id="XVy11aPkesRuvlDqOQ2G9j" class="hint">点击上方指数卡片切换</span>
+        </div>
+      </div>
+      <div data-page-node-id="iCC7FC21bUG5SSCdJrVD0z" class="panel-body">
+        <div data-page-node-id="vJdtBlJibdcTpfa3CNsqbu" id="minuteChart" class="chart-box"></div>
+      </div>
+    </section>
+
+    <!-- 板块热力图 -->
+    <section data-page-node-id="jisEBHDhrbvgaTI2IeYeyO" class="panel" id="panel-heat">
+      <div data-page-node-id="2fY5iB17a1jvp0071NoZjD" class="panel-head">
+        <div data-page-node-id="rY1XpaGycZ62Dip3MXKdU2" class="panel-title"><i data-page-node-id="EvEOvjc9XNksQyuujRNOG0" class="dot amber"></i>板块全景热力图 <span data-page-node-id="YHOv18xJ5Q5w2zYfGq43GI" class="code">新浪财经行业板块 · 真实收盘行情</span> <span data-page-node-id="3VUW0sOHd5IreqHvJEBqVz" class="code" id="heatMeta">—</span></div>
+        <div data-page-node-id="9oOlM4A1e3A8rWxDDeIDXy" class="panel-tools">
+          <button data-page-node-id="tWJWC4AZlMZnqaHW9dj8fN" class="tbtn active" data-heat="pct">涨跌幅</button>
+          <button data-page-node-id="CYrfTlLPvZLWO0EEhz45jq" class="tbtn" data-heat="flow">主力净流入</button>
+          <button data-page-node-id="q92WW3xmTOeGoDHpX8FLq7" class="tbtn" data-heat="amount">成交额</button>
+          <button data-page-node-id="yqhaP7jqInAfRnf1ZjDqMY" class="tbtn active" data-heat-scope="core" title="一级行业中按成交额取前50">前50行业</button>
+          <button data-page-node-id="7KYibPcdCyQGUznS25iy40" class="tbtn" data-heat-scope="all" title="全部一级行业">全部行业</button>
+        </div>
+      </div>
+      <div data-page-node-id="OXnxhAsbyPsGL6ei9LOZgN" class="panel-body">
+        <div data-page-node-id="y17MOl4HHEzd8qX0HpKqOX" id="heatmap" class="heatmap"></div>
+        <div data-page-node-id="iC3DGXyvBPCQ7o9UtJ1Tgp" class="heat-legend">
+          <span data-page-node-id="YOwIyTEcYnovbkuRMjzl1K">跌</span><i data-page-node-id="B2Ha3CUUektDyLYEY4lFAM" class="g4"></i><i data-page-node-id="DU1x4h98zISDDxRswBj3AJ" class="g3"></i><i data-page-node-id="2K6fD5ZqdNse61uQctarqP" class="g2"></i><i data-page-node-id="emxnUQCmTATQd8pKyPKGfN" class="g1"></i>
+          <i data-page-node-id="jx39AHIBBs9UNtkNRpBQHY" class="r0"></i><i data-page-node-id="gi4enLjUWxTXI8oTr4AX4V" class="r1"></i><i data-page-node-id="oIC4I5DLk2WeQ39WT5II5S" class="r2"></i><i data-page-node-id="kYNl51SmClQ1eeQ5NxnrUv" class="r3"></i><i data-page-node-id="yzpGJsy3MMwglI2nqJCq4n" class="r4"></i><span data-page-node-id="r7gD2BQlbMeBhlaOGBBDrL">涨</span>
+          <em data-page-node-id="LAiPo1oydP2qN8C8F1DY5K" id="heatSortNote">按涨幅排序 · 点击色块看个股</em>
+        </div>
+      </div>
+    </section>
+
+    <!-- 板块详情 -->
+    <section data-page-node-id="ozvzX1SkY94CxivvZ23C41" class="panel" id="panel-sectorDetail">
+      <div data-page-node-id="7G9jfY6dZc2Rg5P7eOs7v7" class="panel-head">
+        <div data-page-node-id="G6a8VTkzycguNnM6KR0S6Q" class="panel-title"><i data-page-node-id="FRv86JzsaFjRgOzIm3Uz1b" class="dot cyan"></i>板块聚焦 · <span data-page-node-id="MReV2366A8zpMF2QLBOTwO" id="sectorName">通信</span> <span data-page-node-id="a2bAHp3IPVmIbG7Tn8idvO" class="code" id="sectorMeta">--</span></div>
+        <div data-page-node-id="hm8uwwMKtdNKIkCvENRBE2" class="panel-tools"><span data-page-node-id="qyKR1DAMTKz3nNLsf0AtMi" class="hint" id="sectorHint">从上方热力图选择一个板块</span></div>
+      </div>
+      <div data-page-node-id="XH9IWCRuaEkBDk8SAT2PP1" class="panel-body sector-detail">
+        <div data-page-node-id="7ZRSGOq0dyRtcElBw2lF1b" class="sd-stats" id="sdStats"></div>
+        <div data-page-node-id="eO9xHkuWVzXDEYDXFtFTgy" class="sd-list" id="sdList"></div>
+      </div>
+    </section>
+
+    <!-- 缠论结构（联动自选股，多周期） -->
+    <section data-page-node-id="C1aDlh3sxG1pqTeikJEl6R" class="panel" id="panel-kline">
+      <div data-page-node-id="r6xMSFguD8aI4GIm7vfL2w" class="panel-head">
+        <div data-page-node-id="Qd7ODPyUEDRNqRfmJwNGIx" class="panel-title"><i data-page-node-id="BZ8XEuDaHCS5UKVok9ZCmh" class="dot purple"></i>技术面 · 缠论结构 <span data-page-node-id="s1ad9yleDwNkAbX0fMid8X" class="code" id="klineMeta">贵州茅台 600519.SH</span></div>
+        <div data-page-node-id="Yvl2wSJLgBqX24TtuCQCtJ" class="panel-tools"><span class="kline-amt-badge" id="klineAmt">成交额 --</span><span data-page-node-id="qRu9JtpVemG6pvkViuJB8x" class="badge-quant">缠论结构 · 程序化识别</span></div>
+      </div>
+      <div data-page-node-id="vXBEllGqHrmQ8FDjwUQKar" class="panel-body">
+        <div data-page-node-id="qu3zybRSp8MvvHJNl3TLXX" class="kline-note" id="klineNote">点击右侧"自选股监控（示例）"中任意一行，此处按《缠中说禅·教你炒股票108课》结构口径对真实K线作程序化近似识别：包含处理→分型→笔→走势中枢(ZG/ZD)→走势类型→MACD背驰→三类买卖点，并画出笔与中枢虚框。周期可选 5/15/60分钟、日、周、月；仅在真实K线上标注结构，演示走势不画结构；均为算法近似、非人工研判，不构成投资建议。</div>
+        <div data-page-node-id="6aKSb4VLrTiufWEhIjHKHJ" class="kline-tabs">
+          <button data-page-node-id="4DxHCHutFqG8wZCG0Yj0gT" class="tbtn active" data-period="5">5分钟</button>
+          <button data-page-node-id="k1cNV84JO7TvkdRK52Y4Ac" class="tbtn" data-period="15">15分钟</button>
+          <button data-page-node-id="sVUvGWmuQSVCXYO22rXjpp" class="tbtn" data-period="60">60分钟</button>
+          <button data-page-node-id="rYytYGoerZONPmWZPZgMMb" class="tbtn" data-period="d">日</button>
+          <button data-page-node-id="dsiZrZeDU7WwBNl1zIY9K4" class="tbtn" data-period="w">周</button>
+          <button data-page-node-id="sookkxSKH3dWtz1KArODGL" class="tbtn" data-period="m">月</button>
+        </div>
+        <div data-page-node-id="c0jZt7InwldAMkxey2Zwuy" id="klineChart" class="chart-box kline-box"></div>
+      </div>
+    </section>
+
+    <!-- 文字解析 · 趋势预判（缠论为主线，联动上方缠论标的与周期） -->
+    <section data-page-node-id="cfan6XyOUNVXeGIxDXzxXz" class="panel" id="panel-analysis">
+      <div data-page-node-id="VgxV4G1ghZsjTiyA3opMCO" class="panel-head">
+        <div data-page-node-id="hdSqE8Z7G4XkCqdjAfJ7js" class="panel-title"><i data-page-node-id="uaEBqwErJoalZyZ3mPt9xQ" class="dot purple"></i>文字解析 · 趋势预判 <span data-page-node-id="ivbZiQN82oWDNhcBYKb2jB" class="code" id="anaMeta">—</span></div>
+        <div data-page-node-id="cjjtQzmz9ywprgIJPCaY33" class="panel-tools"><span data-page-node-id="UxZXX6OaKOiPhH1ww7I6yB" class="badge-quant">缠论主线 · 真实数据</span></div>
+      </div>
+      <div data-page-node-id="C3s2gQSqqHzg15i61Dr1JY" class="panel-body" id="analysisBox"></div>
+    </section>
+
+    <!-- 自选股基本面（官方财报三表，联动缠论标的） -->
+    <section data-page-node-id="A8BnGatAyIHcdSINoR4jUP" class="panel" id="panel-fundamental">
+      <div data-page-node-id="PwLMdCSJgRU08IGZZo7lRM" class="panel-head">
+        <div data-page-node-id="3qaw0u2LlOOPiBhnaww7xY" class="panel-title"><i data-page-node-id="O5ncT1Pw0siJFVeEwyYDvg" class="dot cyan"></i>自选股基本面 <span data-page-node-id="Z6oZ8FXPlv1llRgrZk1QGi" class="code" id="fundMeta">—</span></div>
+        <div data-page-node-id="Xvxf1mezs4dRYE1nQv7vJp" class="panel-tools"><span data-page-node-id="902h1e92ZGdMb85Nv06FuB" class="hint">点击自选股联动</span></div>
+      </div>
+      <div data-page-node-id="AO1Tk3TT44T5gDwqgDm835" class="panel-body" id="fundBox"></div>
+    </section>
+
+    <!-- 盘面增强包（官方特色数据，可切换） -->
+    <section data-page-node-id="hjbP9XzdEPfenwYit7IYsy" class="panel" id="panel-board">
+      <div data-page-node-id="woPMBzYMWYW2IKPcgF99CT" class="panel-head">
+        <div data-page-node-id="ZcgDltnD1IfToFJVU41b9N" class="panel-title"><i data-page-node-id="tBkUQ6dvWugDW9ME8tQHM8" class="dot amber"></i>盘面增强 <span data-page-node-id="v7JPaaXUrH3yB1wnlnB2LR" class="code" id="boardMeta">—</span></div>
+        <div data-page-node-id="MtV94rdLCa3AmsqfD1dkhW" class="panel-tools"><span data-page-node-id="4WbMMeuVvhsPwzka7zSizE" class="hint">点击标签切换</span></div>
+      </div>
+      <div data-page-node-id="bDatQHS2SP9u0BUhK0webW" class="panel-body">
+        <div data-page-node-id="BKWLDH6BBy6TGQQsitkezq" class="lb-tabs" id="boardTabs">
+          <button data-page-node-id="28KuD3USKH9aQrPIWcKbwb" class="tbtn active" data-board="hot">热股榜</button>
+          <button class="tbtn" data-board="auction">集合竞价</button>
+          <button data-page-node-id="tpqymY8irO2vSzbek60n2c" class="tbtn" data-board="anomaly">异动原因</button>
+          <button data-page-node-id="flsoU8xIcLnmbbVx1aMx0K" class="tbtn" data-board="calendar">交易日历</button>
+        </div>
+        <div data-page-node-id="ulx3RgIEihEqpHsft0LBRN" id="boardBox"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 右副区 -->
+  <div data-page-node-id="pgitAVLx5XNe2Q8VCXuhQY" class="col-side">
+
+    <!-- 市场情绪 -->
+    <section data-page-node-id="Dpix1DXtFzNwfHDhh8Nfex" class="panel">
+      <div data-page-node-id="u0J7vOJYIJunRwlAb570SN" class="panel-head"><div data-page-node-id="uSxUks712efJ63DC1OGHck" class="panel-title"><i data-page-node-id="XuNvAHUFsesLPfuTsV2CkY" class="dot red"></i>市场情绪 · 涨跌家数</div></div>
+      <div data-page-node-id="upKRA5bqOCPGLKmtp7diVN" class="panel-body">
+        <div data-page-node-id="L8LtxncG8ADOedEEufRGZu" id="breadth" class="breadth"></div>
+      </div>
+    </section>
+
+    <!-- 涨停板 -->
+    <section data-page-node-id="qN7udOXeDhMSFq9nwFzwJg" class="panel" id="panel-hot">
+      <div data-page-node-id="al8T1hB06AQOY6pfsG5LSB" class="panel-head">
+        <div data-page-node-id="xG4rxFnGvl6Zdd1UGaQ5E1" class="panel-title"><i data-page-node-id="n64YaryApC3Dxrq9LO6SHy" class="dot amber"></i>涨停/强势股 <span data-page-node-id="kuFg5rO4EE3JZNcgUeIMwj" class="code" id="hotCount">—</span></div>
+        <div data-page-node-id="nBPjz9ecxHy3azJeGdlMNB" class="panel-tools">
+          <button data-page-node-id="7QMGrtc3qT6yZhPoNVwkbA" class="tbtn" id="hotRefresh" title="重新拉取最新数据">↻ 重载快照</button>
+        </div>
+      </div>
+      <div data-page-node-id="BWeDD34NB8vZPTuKDYT7lq" class="panel-body">
+        <div data-page-node-id="uB7TXRDOLPvdsI8vtZ93HQ" class="hot-tabs">
+          <button data-page-node-id="qWQUsFOdFX5SzxdI4ue6W3" class="tbtn active" data-hot="zt">涨停 <span data-page-node-id="jo0xU8E4Woln4R3xUoc3fh" id="tabZtN">—</span></button>
+          <button data-page-node-id="PA1BiCGzDsN6oWXe7VgcDz" class="tbtn" data-hot="strong">强势 <span data-page-node-id="1hrAiLE3DgIKvER9XXSIMt" id="tabStrongN">—</span></button>
+          <button data-page-node-id="IlDJQL98vvlpBOvHcmQTsI" class="tbtn" data-hot="dt">跌停 <span data-page-node-id="0VlWofusEqINfXf0zGUDzw" id="tabDtN">—</span></button>
+        </div>
+        <div data-page-node-id="QFPH7wyxTNpw2VhQJeBaQh" class="table-scroll hot-scroll">
+          <table data-page-node-id="naHEcrlzlKiBHxIwosA0Ls" class="data-table" id="hotTable">
+            <thead data-page-node-id="WOd5gbhKRr0Z5fTMJisC9q"><tr data-page-node-id="BhjChmg78f6nNgen2TlYGD"><th data-page-node-id="KWlFzaRiPviWJ3KqgwTFUR">名称</th><th data-page-node-id="IgB9HTOLVBWSZBpUeGXlQz">代码</th><th data-page-node-id="6AJvEDBAp8BMnusPai71cr">涨幅</th><th data-page-node-id="YjvQxwj5ui25Ehd4Rxvz8L">成交额(亿)</th><th data-page-node-id="XOsP3SxFIefHS7YscbSoK3">封板金额(亿)</th><th data-page-node-id="YKcpZX8E48aImA0ynl5XxU">首封/回封</th><th data-page-node-id="M68N5SBDCoesP4c7bAm7Hw">连板</th></tr></thead>
+            <tbody data-page-node-id="j1HD5AONZ9PQ2CC8DSyRMo"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 当日个股成交量前40（同花顺全市场真实成交量） -->
+    <section data-page-node-id="9VaYsw964LtWFzVeRDbus6" class="panel" id="panel-voltop">
+      <div data-page-node-id="D5a4oce2XCm2CkWirRQNRq" class="panel-head">
+        <div data-page-node-id="pSdhBxzjkg9g8HLKNfdNoI" class="panel-title"><i data-page-node-id="RpdYVRUYrxfUhn0QZDAHnH" class="dot green"></i>当日成交额前40 <span data-page-node-id="V5NSYZ6JqXrDqtt2PUCDoF" class="code" id="volMeta">—</span></div>
+        <div data-page-node-id="8Am9ugSAW5mUNYmqwmffoe" class="panel-tools"><span data-page-node-id="mP07BkxseBYl8rIKBpEXfT" class="hint">同花顺全市场 · 按成交额(亿)降序</span></div>
+      </div>
+      <div data-page-node-id="McLjFgRUyY8VOfBsjg6rHW" class="panel-body">
+        <div data-page-node-id="pJDKktIqkmHlHwqsWFeMOH" class="table-scroll vol-scroll">
+          <table data-page-node-id="umgfZopounAVYxGr98rTUk" class="data-table" id="volTable">
+            <thead data-page-node-id="chKyOIIoQaDpSctiI0czCk"><tr data-page-node-id="OCtoGqO5VcS2MKVmqY1Ho3"><th data-page-node-id="WiSa86w8A7FFvryWuKzH5j">#</th><th data-page-node-id="5K1aPaIYOyBJQztHV0eGxz">名称</th><th data-page-node-id="kuHSSRoqq8NpkBL4lpEpPG">代码</th><th data-page-node-id="NicNs6TWBOb9yyVuCfI5c8">成交额(亿)</th><th data-page-node-id="udM5kDVzkfpAhEFh4vCgmV">成交量(万手)</th><th data-page-node-id="AiBdqyTDAUEALSspGnMXzI">最新价</th><th data-page-node-id="LbgHJVk5Bb8DCxopSKbErf">涨幅</th></tr></thead>
+            <tbody data-page-node-id="nVsEWUh0BjyKUwR36ryjMV"></tbody>
+          </table>
+        </div>
+        <div data-page-node-id="t4vmL6iCNwlkCnljprpPj4" class="vol-note" id="volNote"></div>
+      </div>
+    </section>
+
+    <!-- 自选股（可增删，点击查看15分钟缠论） -->
+    <section data-page-node-id="ZS3vKLKjJMOPV6l8lUTCJ5" class="panel watch-panel">
+      <div data-page-node-id="SnKPDJtF9zG7VjJWH5CHc2" class="panel-head">
+        <div data-page-node-id="XsPCUtI4EYxeARLxKHxuw6" class="panel-title"><i data-page-node-id="39JtOUWyH61NlINY9s7yOU" class="dot cyan"></i>自选股监控（示例） <span data-page-node-id="2njI7cOAaaGP6S7Bybc0fa" class="code">点击个股看15分钟缠论</span></div>
+        <div data-page-node-id="GKO6yOjwQ314Xx2IrhhQYC" class="panel-tools">
+          <button data-page-node-id="DanF805cJqWQr2WKiONHCB" class="tbtn active" data-watch="pct">涨幅</button>
+          <button data-page-node-id="Z5bgeoN522BhKS0532Vxg1" class="tbtn" data-watch="flow">主力净流入</button>
+        </div>
+      </div>
+      <div data-page-node-id="r46Ol2YMM73WBF2COLLHzW" class="panel-body">
+        <div data-page-node-id="Hwpn3hSNaQdTubpqKw2RoZ" class="table-scroll">
+          <table data-page-node-id="nzx9iAA2ja6LOUDtj48wAw" class="data-table" id="watchTable">
+            <thead data-page-node-id="IAa1pKstjvwEkSqChhdWij"><tr data-page-node-id="NSBNtlJZeQTqPCTpjwY4vQ"><th data-page-node-id="irXzouMef6YCDUH2SxkB6N">名称/代码</th><th data-page-node-id="Ej3pcaPSPyTAdCFDQth0Tt">现价</th><th data-page-node-id="ZcCKGskEBCVoadR5454UAF">涨幅</th><th data-page-node-id="FtKVgk8YMwFLEGF38gIef9">1分钟涨速</th><th data-page-node-id="rsziG1DXPrXbKDPOOnArrq">换手</th><th data-page-node-id="33lKtVNn1P8W7obMIdDbpC">主力净流入(亿)</th><th data-page-node-id="3VruashJhO9btKNhQlgyws">操作</th></tr></thead>
+            <tbody data-page-node-id="uMr39BmLnrx6EC2t7EKqHg"></tbody>
+          </table>
+        </div>
+        <div data-page-node-id="sZY4CUto7FwnfNt1uL4M8j" class="watch-add">
+          <input data-page-node-id="EihwRfNAwkWIqIa4rnZarJ" id="addWatchInput" class="add-input" list="watchOptions" placeholder="输入代码或名称，如 600519 或 贵州茅台，回车/点击添加">
+          <datalist data-page-node-id="nku5tCbCk0Zf4Hz8ROdyqh" id="watchOptions"></datalist>
+          <button data-page-node-id="zOXfHPLt7poQ7RhnH27KnC" class="tbtn add-btn" id="addWatchBtn">+ 添加自选</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 连板晋级 / 炸板率 / 回封率（可切换，真实涨停池数据） -->
+    <section data-page-node-id="FpT0nCS2TWK0QAzvUcpSZc" class="panel" id="panel-lianban">
+      <div data-page-node-id="BbOMzd0RpEZOn6IgYIy2if" class="panel-head">
+        <div data-page-node-id="t33jJMAU3ETaGhSHrjFdbQ" class="panel-title"><i data-page-node-id="dqRrV3vU1oBhIEVs64T3B0" class="dot amber"></i>连板 · 炸板 · 回封 <span data-page-node-id="8929MpDsKTaS4WJF318f0f" class="code" id="lbMeta">—</span></div>
+        <div data-page-node-id="nn35jCVL9lIx0rJtlYhlsf" class="panel-tools"><span data-page-node-id="mGIeDQIEL2P61CYrDIDE6C" class="hint">点击标签切换</span></div>
+      </div>
+      <div data-page-node-id="lhbw214CFx3RnaAvUvRQql" class="panel-body">
+        <div data-page-node-id="AAP0ddVHMJPdX801mMzJa1" class="lb-tabs">
+          <button data-page-node-id="E4NIlIzlr4vfAA2n5hXH66" class="tbtn active" data-lb="ladder">连板晋级</button>
+          <button data-page-node-id="nUnX10ab0BhLALg5Ak98Ev" class="tbtn" data-lb="broken">炸板率</button>
+          <button data-page-node-id="eAKQzBvlLrPPRtOGg5St5f" class="tbtn" data-lb="reseal">回封率</button>
+          <button data-page-node-id="ayW3S45djJQELCAqp64vjV" class="tbtn" data-lb="official" title="同花顺官方晋级统计/封板率/连板天梯">官方口径</button>
+        </div>
+        <div data-page-node-id="yipmSOtt085qR4pc9uYZ4Z" id="lbBox"></div>
+      </div>
+    </section>
+
+    <!-- 资讯流（同花顺官方快讯，真实发布时间） -->
+    <section data-page-node-id="tt1GfwvI7Bb3UGkoGaMYWy" class="panel news-panel">
+      <div data-page-node-id="2afoqCF5DZU0Rm2MawoT5w" class="panel-head">
+        <div data-page-node-id="ArDQmlvZOhPOefMvJWmtBf" class="panel-title"><i data-page-node-id="WJja24GUQHcVCFdD0aVZGy" class="dot green"></i>资讯聚合 <span data-page-node-id="bK94Mq0eM1ZSkpvMOfb5wA" class="code">同花顺官方快讯</span></div>
+        <div data-page-node-id="jLMTqegfOtZ911Ym5eoQSA" class="panel-tools">
+          <button data-page-node-id="SMvqtvZX5qlUU5CFwtdWYN" class="tbtn" id="newsRefresh" title="调用官方快讯刷新接口取增量">↻ 重载快讯</button>
+          <span data-page-node-id="ELp85AayUsLzR9wFW2vhkN" class="live-dot"></span><span data-page-node-id="KUV7bOFoqb0Vp4HVUy6orF" class="hint" id="newsUpdate">更新 --</span>
+        </div>
+      </div>
+      <div data-page-node-id="pnweUPrDudMUgwy8EiQOzV" class="news-filter" id="newsFilter">仅重要资讯 <span data-page-node-id="RKaO5Bcs1TKUcp35ZvosHs" id="newsCount"></span> · 采集快照，非实时推送</div>
+      <div data-page-node-id="2tVxpRRnbVwVII9mDTUlrE" class="news-tabs" id="newsTabs">
+        <button data-page-node-id="Wb03fjqADx6qD2NS2ObqHl" class="tbtn active" data-news="A股">A股</button>
+        <button data-page-node-id="ndQnGFKUJ4FSUmzl6GYBQ4" class="tbtn" data-news="异动">异动</button>
+        <button data-page-node-id="SznfLAnvqcAcBKL2ffgUea" class="tbtn" data-news="公告">公告</button>
+      </div>
+      <div data-page-node-id="8859EK27ob4c6XZM6iu26U" class="panel-body news-list" id="newsList"></div>
+    </section>
+
+    <!-- 官方能力扩展：完整文档四类公开能力（估值/财务指标、公告/专题、盘面增强包、新股/衍生品） -->
+    <section data-page-node-id="GPfC8WwOuFHHZuO99vJceC" class="panel" id="panel-v2">
+      <div data-page-node-id="CPjHTPgwXXZaudF41suWt2" class="panel-head">
+        <div data-page-node-id="ZVI0IjwW0g9dOrTW8NogCR" class="panel-title"><i data-page-node-id="uwNmkVtpNMSpj87ChkPdmY" class="dot green"></i>官方能力扩展 <span data-page-node-id="6hhke18NdDrhbV3sshbu8s" class="code" id="v2Meta">—</span></div>
+        <div data-page-node-id="xQJ1BhZEHOzxdv1Nh9dnUV" class="panel-tools"><span data-page-node-id="6BY6ZajMHLdPOtv0OnIIer" class="hint">完整文档四类公开能力 · 点击标签切换</span></div>
+      </div>
+      <div data-page-node-id="psLbsPBKISdFEE1Oz1b8n9" class="panel-body">
+        <div data-page-node-id="aPurMP0dR8QjquRTDV5WQS" class="lb-tabs" id="v2Tabs">
+          <button data-page-node-id="rBV2Kxx8brK35ds9PTe9Xu" class="tbtn active" data-v2="valuation">估值·财务指标</button>
+          <button data-page-node-id="hf2UOqcyV7rWmmOyfkYghm" class="tbtn" data-v2="notice">公告·专题</button>
+          <button data-page-node-id="JLlyVNMqSGnbuR86sQPWPY" class="tbtn" data-v2="board2">盘面增强包</button>
+          <button data-page-node-id="p9ErBXQxQRyCWFGLM5YZMX" class="tbtn" data-v2="ipo">新股·衍生品</button>
+        </div>
+        <div data-page-node-id="ST2eyJH5eMUx5JmG4PVVlC" id="v2Box"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- 底部策略区 -->
+<section data-page-node-id="2AQdeCHxZRVadCUDup41z9" class="bottom-grid">
+  <section data-page-node-id="lVWOHj5WTaLiileizLZJ5Z" class="panel">
+    <div data-page-node-id="A5rk94kkcKhb8pSMIVxdkq" class="panel-head">
+      <div data-page-node-id="kNkTSmJQkULLPCmP1XkWSK" class="panel-title"><i data-page-node-id="Vu1EMGkbEJqptZhrxmf3uI" class="dot purple"></i>策略因子监控 <span data-page-node-id="U5Z6E5JuGXtUNnAh1qVvti" class="code">多维量化 · 基于真实行情</span></div>
+    </div>
+    <div data-page-node-id="VTOjMj8fUe9QCXmJ6HAnIr" class="panel-body">
+      <div data-page-node-id="r9C2QtLzVFL3EiH42xNbPd" id="factorGrid"></div>
+      <div data-page-node-id="itZ9OsLXBNtWpPviE3CE9K" class="strategy-note">因子评分基于当日真实行情（涨跌家数、涨跌停池、板块资金、两市成交额）按固定权重规则化计算，为量化研究输出，非实盘策略信号，不构成投资建议。历史回测需接入长周期数据后另行验证。</div>
+    </div>
+  </section>
+
+  <section data-page-node-id="jNve4DTW4m7RRgWvBrtE6O" class="panel">
+    <div data-page-node-id="G0ESUIyHo6LvPV4Ev4AKnT" class="panel-head">
+      <div data-page-node-id="y4HqkupZXSPhW50zWOXhdH" class="panel-title"><i data-page-node-id="2XAcqcgEW36NdEW67aYyvD" class="dot amber"></i>两融与资金 <span data-page-node-id="DSPFOTBpRYziLAuIgc3I73" class="code">数据说明</span></div>
+    </div>
+    <div data-page-node-id="zJWeEPkCLgjl2KErYkdJ6h" class="panel-body">
+      <div data-page-node-id="7Xq3oDGAms6GloduY3F0IF" id="marginBox" class="margin-box"></div>
+    </div>
+  </section>
+</section>
+
+<section class="sr-section" id="strategySection">
+  <div class="sr-head">
+    <div class="sr-head-left"><i class="dot purple"></i><b>量化策略研究 · 100分评分模型</b><span class="code">研究框架 / 初始参数 · 非回测结论、非实盘信号</span></div>
+    <div class="sr-tabs" id="strategyTabs">
+      <button class="tbtn active" data-strategy-tab="model">100分评分模型</button>
+      <button class="tbtn" data-strategy-tab="framework">五套策略框架</button>
+      <button class="tbtn" data-strategy-tab="targets">研究验收目标</button>
+      <button class="tbtn" data-strategy-tab="expectancy">胜率 × 盈亏比</button>
+      <button class="tbtn" data-strategy-tab="stocks">自选股评分 · 买卖/持有</button>
+    </div>
+  </div>
+  <div class="sr-body" id="strategyBox"></div>
+</section>
+
+<footer data-page-node-id="tTuFH62lpz4agzrXkeKP6x" class="footer">
+  <div data-page-node-id="fmD5eW5nQq6rU3vP8xD0yZ1"><b data-page-node-id="fmD6fRx4oPp7sT8uQ9vW1eY2Z3">实时刷新机制</b>：求职作品静态展示，A股行情为 2026-12-31 收盘后已采集的快照；各海外市场、财务、同花顺接口数据保留实际采集日期。公开版不调用本地服务、不交易、不保存账户信息。自选股为示例，访客可以临时增删；未取数明确标注。</div>
+  
+  <div data-page-node-id="Qn41kl7OZxgrUEbV8Adu0T">数据来源：A股/美股指数、板块、个股来自新浪财经 + 东方财富 + Wind 权威日频（静态基准日 2026-12-31 A股收盘，各来源日期以卡片为准）；全球指数条已接入实时行情（新浪财经公开行情接口：韩国KOSPI、日经225、恒生科技指数为现货，富时中国A50期指、纳斯达克100期货为期货，涨跌相对昨结算价）；静态基准为 2026-12-31 A股收盘（海外品种按各自卡片日期），期货昨结取新浪日K上一交易日收盘（规避实时接口昨结字段在结算后滚动的问题），来源与时间已在卡片内标注；<b data-page-node-id="B3kvBfdf6rQiASDYxgwW6g">资讯聚合已改为同花顺官方快讯</b>（见下方官方数据说明）。</div>
+  <div data-page-node-id="GvhTUlfz2fkV5vZV4F3nBW">大盘分时：7个A股指数为新浪财经真实5分钟分时（最新 <span id="fmD1aX9kLp2mQ7bR4wZ6cVt" data-page-node-id="fmD1aX9kLp2mQ7bR4wZ6cVt">--</span>）；缠论多周期K线：腾讯财经真实前复权行情（5/15/60分钟、日、周、月）；两融余额：东方财富口径（AKShare，最新 <span id="fmD2bY8kMn3nR6cS5xA7dWu" data-page-node-id="fmD2bY8kMn3nR6cS5xA7dWu">--</span>）。北向资金自2024年8月起官方停止披露每日数据，故不展示。</div>
+  <div data-page-node-id="d4lTqs9Dz82A2qdUrtb7IY">市场情绪（涨跌家数/成交额）：新浪财经全市场行情；<b data-page-node-id="Gmf2YarDGqDLZT6cYb7CGn">涨跌幅区间家数分布</b>由全市场快照本地按涨跌幅(%)分13档统计、红涨绿跌，涨停/跌停档为≥9.8%/≤-9.8%近似（精确封板家数见涨停池）；涨停/跌停/强势股及封板资金、封板时间、炸板次数：东方财富涨停池（AKShare，<span id="fmD3cZ7lNo4oS5dT6yB8eXv" data-page-node-id="fmD3cZ7lNo4oS5dT6yB8eXv">--</span>）。"刷新数据"按钮会重新调用上述免费接口取数（需通过 refresh_server.py 启动看板）。</div>
+  <div data-page-node-id="tDSR4OyHeXaztfcTopAKgN">自选股：输入名称或6位代码即可加入，行情来自新浪财经全市场5581只A股真实快照（未匹配标的标注"未取数"）。1分钟涨速 =（最新1分钟收盘 − 上一分钟收盘）/ 上一分钟收盘，由新浪财经个股1分钟K线真实数据推导（与东财涨速字段同源，实测一致），收盘后为最后交易日定格值。热力图按当前选中模式（涨幅/主力净流入/成交额）从高到低排序。分时成交量副图：今日 vs 昨日同期（<span id="fmD4dX6mOp5qT4eU7zC9fYw" data-page-node-id="fmD4dX6mOp5qT4eU7zC9fYw">--</span>）新浪真实5分钟量。策略因子：基于上述真实数据按固定权重规则化计算，非实盘信号。</div>
+  <div data-page-node-id="P46p9SC1JBXnTNxhcefeCX">醒目观点与连板区：「买入/卖出/观察」为把<b data-page-node-id="OAIrnPUstQwsHf8JvVzLXf">缠论结构信号（走势类型 / 中枢 ZD·ZG / MACD 背驰 / 三类买卖点）</b>机械套用到当日真实K线与收盘数据的规则化信号标签（每项 ±1~2 分，阈值 买入≥+4 / 卖出≤-4），非买卖建议；野人哥情绪周期项仅对 100 亿以下情绪标的计入；"连板晋级/炸板率/回封率"来自东财涨停池最终封板个股，可切换查看。严格意义的晋级率与市场整体炸板后回封成功率的<b data-page-node-id="ud9qjdfvKEoql5ei1NDhFC">官方口径</b>已由同花顺官方金融数据服务补齐（Hithink Financial-API，最近一次官方快照日 2026-12-18（未配置 API Key，未更新）：封板率 74.63%=50/67、官方炸板率 17/67、连板天梯 30 日 seal_nextday 次日晋级核对、分级晋级率、官方炸板池 17 只；当前未配置该服务 API Key，无法刷新，故保留其真实快照日），见「官方口径」标签；东财近似口径与官方口径分母不同，页面分别标注、不混用、不编造。官方快照（如贵州茅台 1516.44 / +2.02%）与现有真实数据交叉校验一致；分钟K、港股美股行情、资金流向等超出公开接入范围，仍由 baostock / 新浪 / Wind / 东财提供。</div>
+  <div data-page-node-id="qRCE3NxMMWL1fcHOsWa6m5">文字解析 · 趋势预判（<b data-page-node-id="mDRVUL9XoP6RGiXLFIAQcW">缠论为主线</b>）：指标矩阵与解析文字中的数值均来自上述真实数据文件（K线/涨跌家数/涨停池/成交额/分时量/两融/指数）或由其直接推导；<b data-page-node-id="NUxjDLXdioHhegWIAOBU5L">主方法论</b>引自《缠中说禅·教你炒股票108课》配图课文与《市场哲学的数学原理》（缠中说禅原著，又名《缠论》），按「包含处理→分型→笔→走势中枢→走势类型→MACD背驰→三类买卖点→走势必完美」对真实K线作<b data-page-node-id="4KGPt5gFb894A2SchrWBqO">程序化近似识别、非人工研判、非严格级别联立/区间套</b>；趋势预判为缠论走势分类与条件式情景假设，明确不作涨跌预测、不推荐个股、不承诺收益。<b data-page-node-id="ZHqxmuHyXMxoJDVkgPKnzJ">辅助口径与用户限定</b>：《龙头战法与波段趋势》《野人哥交易实战笔记（完整版）》《交易之路：如何构建属于自己的投资体系》及模式总结思维导图的情绪周期五阶段/做多一致性/连板/炸板率/龙头战法/主线五步法，<b data-page-node-id="Wg5NwDr0LrOH1ny0XlShVD">仅对总市值 &lt; 100 亿的情绪标的启用</b>并计入观点打分；其余标的（≥100亿或市值未取数）一律不适用，情绪项仅作全市场环境背景、不计入个股观点。缠论参数与情绪阈值均为经验值/程序化近似；总市值为 Wind 静态快照、非实时，未取数标的明确标注不编造，K线为真实数据时方标注缠论结构、演示走势不画结构。</div>
+  <div data-page-node-id="lJ1zoHV0238T5h6NYmgSTp"><b data-page-node-id="DSTZ22QcaUHKsetCCMs1fF">同花顺官方金融数据服务（fuyao.aicubes.cn，公开 REST 能力）</b>：① <b data-page-node-id="hZBENQepRkr1PdENuQbngv">资讯聚合</b>改用官方快讯列表/刷新接口（A股/异动/公告六栏目中的三栏），显示服务端 <code data-page-node-id="pZ0hwEmA896YJNQ5YKPMxf" data-pnid-children="wYpyFCFmJIYXUAfM1cF9vH">create_time_ms</code> 真实发布时间，按「重要关键词规则命中≥2分」客观筛选、最多 8 条，规则与命中词在条目内可复核，非人工编辑判断、非实时推送；「刷新快讯」调用增量接口。② <b data-page-node-id="yYqGv0M9DBMUBVBwusyFH3">板块热力图</b>改用同花顺<b data-page-node-id="3BqZ9VGpMEk9QLHeVBe8VI">一级行业</b>官方快照（90个一级行业，默认按成交额取前50，可切全部；剔除二级细分，真实涨跌幅/成交额/涨跌额），点击板块联动官方成分股与新浪全市场个股真实行情；<b data-page-node-id="HlDqU4DEYs0IFv7ayikHLB">官方行业指数不含主力净流入字段</b>，切到「主力净流入」模式时如实回落东财 20 个板块快照并标注口径不同、不可混用。③ <b data-page-node-id="B4WQz6SKMtcBiYPdkKThpA">自选股基本面</b>为官方财报三表年报（金额原币元→亿元换算，basic_eps 元/股，null 表示未披露不补零）。④ <b data-page-node-id="6IbIFFLZdV9eXGgixrkwKy">盘面增强</b>为热股榜/集合竞价/龙虎榜/异动原因/交易日历官方原值，空列表如实显示不编造。⑤ <b data-page-node-id="Em7ZIbQ6ElKzr8m5tIe4sR">新增任意自选股</b>会经本地服务按需调用官方批量历史K线接口补抓真实前复权日线（仅日线，取最近60根与 baostock 口径统一），避免演示走势；分钟/周/月K线仍由 baostock 提供。全市场日K Parquet 导出接口已验证可用，但因本机缺 Parquet 解析库暂未落盘，改用按需补抓，覆盖任意标的且更省额度。</div>
+  <div data-page-node-id="2sARGPiLN5dJZHNqEK0nEc"><b data-page-node-id="mFdjio1wtKFtLl4L3il5tP">官方能力扩展（完整文档四类公开能力，fuyao.aicubes.cn/llms-full.txt）</b>：① <b data-page-node-id="KFO78uWjA2FBr1ZNs2UDbL">估值·财务指标</b>为 A股最新估值快照（PE-TTM/MRQ、PB-MRQ、PS-TTM、PCF-TTM 五指标）与财务指标五类能力（成长/盈利/偿债/营运/现金流，报告期 yyyy-1~4），value 为数据源原始字符串、null 显示「--」不补零，用于给文字解析补充客观量化依据；② <b data-page-node-id="C3zZYynDOPiWljcrTRcCuX">公告·专题</b>为个股公告列表与结构化解读、重要深度专题（important_only=true）、个股分时新闻，发布时间为服务端原值；③ <b data-page-node-id="LGDBXnGArsFAuIg1Ish9Ss">盘面增强包</b>为飙升榜(日/小时)、历史热股榜、热股排名趋势、集合竞价机会、严重异动与重点监控、龙虎榜机构金额详情与营业部细分；④ <b data-page-node-id="UpGPsqvF6gzz6HfqjmnRCC">新股·衍生品</b>为 A股新股发行与申购日历、复权因子事件流，以及国内期货/期权合约与端外日K。以上四类均只调用公开 REST 能力，<b data-page-node-id="BYjjC7p3UJ4DPwc6fwS0BJ">期货/期权为国内合约，不覆盖纳指100期货、日经、韩国指数等外盘</b>；端内专用能力（主力资金/筹码形态/成交额预测/分钟K与L2/港股美股行情）与「敬请期待」接口一律不接。任一模块取数失败时页面明确显示「未取数」及服务端返回原因，不编造、不补零；补齐有效 API Key 后点击「刷新数据」或重跑取数脚本即可填充。</div>
+  <div data-page-node-id="jcihRhEHLc6mG5lVR85Q7d">宏观·数字资产条：美元指数、美元/人民币为新浪财经实时行情（服务在线时自动覆盖为当日最新值，卡片内标注取数时刻）；美国10年期国债收益率 5.04%（+1bp）为美国财政部 12-24 收盘、中国10年期国债收益率 1.5367%（+1.56bp）为 Wind 银行间 12-24 收盘（12-25 日频尚未发布）（国债收益率无稳定实时接口，按日频最新收盘如实标注日期、不伪装实时）。四单位为「点/汇率/%」，债券涨跌按基点(bp)计、颜色按收益率变动方向。比特币 BTC、以太坊 ETH 为 Gate.io/Binance 现货 24h 实时涨跌、服务在线时自动覆盖，加密为 7×24 实时、与收盘快照口径不同，已逐项标注，不与收盘价混用。</div>
+  <div data-page-node-id="jcihRhEHLc6mG5lVR85Q7d3">技术面·缠论结构面板：<b>当日成交额</b>取自新浪财经全市场真实快照（window.SPOT.amount，覆盖全部 5581 只 A股含涨停板，涨停股另以东财涨停池 amount 兜底），未取数标的如实标注「未取数」不补零；面板标题右侧徽标实时显示当前标的当日成交额。缠论<b>分型顶/底</b>改用醒目菱形锚点+胶囊标签；<b>买卖点图标</b>采用缠论标准中文标识「1买/2买/3买/1卖/2卖/3卖」（红买绿卖、圆角徽标+引线锚定触发价），其中第二类买卖点按「1买后回调不破前低 / 1卖后反弹不破前高」的二次分型程序化近似识别，仅在结构确实成立时标注、否则不编造；均为基于真实K线的算法近似、非人工研判、不构成投资建议。</div>
+  <div data-page-node-id="jcihRhEHLc6mG5lVR85Q7d4"><b>量化策略研究 · 100分评分模型</b>：本区块为用户提供的<b>研究框架与初始研究参数</b>（五套策略筛选因子/入场退出条件、100分模型8模块权重、6档信号分级、研究验收目标、胜率×盈亏比示例），完整保留原参数，<b>不是回测结果、不是实盘信号、不构成投资建议</b>。其中「100分评分模型」市场层 40 分由当日真实行情（新浪财经全市场涨跌家数与成交额、东方财富涨停池、同花顺官方 seal_rate、东方财富板块快照、Wind Alice 指数快照，静态基准日 2026-12-31；其中同花顺官方 seal_rate 为 2026-12-18 快照（未配置 API Key，保留原快照不伪造））按<b>固定规则化映射</b>逐项计算，观测值、映射口径与来源在页面内可复核；个股层 60 分（个股趋势/量价结构/资金行为/技术形态/风险控制）需接入当前标的与长周期、资金数据，<b>当前如实标注未接入、不计入总分、不折算也不外推为100分制总分、不输出信号分级结论</b>。「③市场情绪冰点反转策略」的当前条件核对仅对可核对项判定命中/未命中，昨日涨停股平均收益、成交额历史分位、创20日新低家数等无对应数据者如实标注「未取数 / 不判定」，并保留修复确认机制说明。「胜率×盈亏比」的单笔期望收益由页面按 E = P×W −(1−P)×L − C（C=0）实时计算并与引用值核对一致。所有权重、阈值与验收目标<b>均需通过历史回测优化</b>，90分不代表90%的上涨概率，合格/优秀目标也非行业统一标准、不保证同时实现。</div>
+  <div data-page-node-id="jcihRhEHLc6mG5lVR85Q7d5"><b>自选股评分 · 买卖/持有建议</b>：15 只自选股按 100 分模型评分 = <b>市场层 40 分</b>（全市场共用真实得分，与上方评分模型同源）+ <b>个股层 60 分</b>。个股层子项全部由该股<b>真实数据</b>推导：baostock 前复权日K/15分钟/5分钟K线（MA5/10/20/60、20日涨幅、MA20斜率、近5日量价配合度、20日成交量加权VWAP、ATR14、距20日高点回撤、缠论引擎的走势类型/中枢/背驰/三类买卖点）与 Wind 静态快照（量比、换手率、主力净流入、总市值）。逐项观测值、映射口径、来源与得分在详情页可复核；<b>个股逐笔大单净流入与个股融资余额变化未接入</b>，资金行为模块改用 Wind 主力净流入 + 真实K线 VWAP 近似并如实标注，未取数项不补零。操作建议「买入/持有/卖出」与「分时建议」（15分钟缠论买卖点 + 5分钟末段动量）为把真实评分与信号机械套用的<b>规则化信号标签</b>，依据文字在详情页逐票给出，非人工研判、非买卖建议、不预测涨跌、不承诺收益。受当日大盘环境偏弱拖累，市场层仅 20.34/40，故总分上限受限、高分档位不易达到，此为真实数据结果而非模型调参。可视化中的近20日走势、5分钟分时图、评分进度条与信号分级分布均取自上述真实K线与实算得分。</div>
+
+  <div data-page-node-id="jcihRhEHLc6mG5lVR85Q7d6"><b>交易点位（买入点 / 卖出点 / 止损 / 目标）</b>：全部由该股真实K线推导，已标注在 5 分钟分时图上（实心圆点＝锚定到具体分时K线，横虚线＝仅价位参考）。<b>买点优先级</b>：①15分钟缠论确认买点触发价（可精确映射到对应5分钟K线，实心圆点）→ ②日线缠论确认买点触发价（仅价位参考，横虚线）→ ③5分钟K线最近局部低点（回踩位）→ ④当日成交量加权均价。卖点同理（局部高点）。<b>止损</b> = 买点 − 1×ATR14、<b>目标</b> = 买点 + 2×ATR14 或日线中枢上沿 ZG（取更高者），盈亏比由上述真实点位直接计算，未计入交易成本与滑点。标注「规则位」者属程序化参考位、不等同已确认买卖点，页面已逐项标明来源与依据；未取数项如实标注不补零。该点位体系为基于当日静态收盘数据的静态测算，非实时盯盘、不预测涨跌、不构成买卖建议。</div>
+  <div data-page-node-id="jcihRhEHLc6mG5lVR85Q7d2">本页面为看盘演示工具，所有数值均来自上述数据服务实际返回，未编造；演示/规则化标注已明确标示，不构成任何投资建议。</div>
+</footer>
+
+<script data-page-node-id="oSDQdYOaBPlEKLbIeaCB3r" src="data.js?v=20261231a"></script>
+<script data-page-node-id="Nrq4yhScRbCfiebVYw5G8k" src="realtime_data.js?v=20261231a"></script>
+<script data-page-node-id="d2hazGXoWh0shuNw3W6RJU" src="hithink_data.js?v=20261231a"></script>
+<script data-page-node-id="qLOMETI0FAJNnV9pmAJHUv" src="hithink_extra.js?v=20261231a"></script>
+<script data-page-node-id="kI5LKidnNaeu459B7TeR7V" src="hithink_v2.js?v=20261231a"></script>
+<script data-page-node-id="rhhzd3vMOHQWzKShv0HcDy" src="allklines.js?v=20261231a"></script>
+<script data-page-node-id="aHWx8aDyGua92Qbyfb5EVE" src="speeds.js?v=20261231a"></script>
+<script data-page-node-id="9k5HsePrNCVIK7ZTEnuIB5" src="volume_top.js?v=20261231a"></script>
+<script src="sina_sectors.js?v=20261231a"></script>
+<script src="strategy_research.js?v=20261231a"></script>
+<script data-page-node-id="BDOdnwjm8AbRrYDkmGTrbQ" src="app.js?v=20261231a"></script>
+
+
+</body></html>
