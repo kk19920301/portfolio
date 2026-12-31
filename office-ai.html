@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>企业智能办公工作台 | 康子豪</title>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#0e1413;--panel:#17201e;--line:#30423b;
+  --accent:#baf36b;--muted:#9bafa6;--text:#f3f7ee;
+}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:"Microsoft YaHei",Arial,sans-serif}
+header{padding:22px 5%;border-bottom:1px solid var(--line);
+display:flex;justify-content:space-between;align-items:center}
+header strong{color:var(--accent);font-size:23px}
+a{color:var(--accent);text-decoration:none}
+main{max-width:1450px;margin:auto;padding:36px 4%}
+h1{font-size:36px;margin:8px 0 14px}
+h2{font-size:20px;margin-top:0}
+p{color:var(--muted);line-height:1.7}
+button,input,select{font:inherit}
+button,select,input{
+border:1px solid var(--line);border-radius:7px;
+background:var(--bg);color:var(--text);padding:12px}
+button{cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:#152011;
+font-weight:bold}
+.panel{background:var(--panel);border:1px solid var(--line);
+border-radius:14px;padding:24px;margin-bottom:18px;min-width:0}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:22px 0}
+.metric{background:var(--panel);border:1px solid var(--line);
+border-radius:12px;padding:20px}
+.metric span{color:var(--muted);font-size:14px}
+.metric strong{display:block;color:var(--accent);
+font-size:34px;margin-top:9px}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+.table-wrap{overflow:auto;max-height:460px;margin-top:15px}
+table{border-collapse:collapse;width:100%;white-space:nowrap}
+th,td{padding:12px;text-align:left;border-bottom:1px solid var(--line);font-size:14px}
+th{color:var(--accent);position:sticky;top:0;background:var(--panel)}
+.bar-row{margin:17px 0}
+.bar-label{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.track{height:12px;background:#0e1413;border-radius:4px;overflow:hidden;margin-top:8px}
+.bar{height:100%;background:linear-gradient(90deg,#4dbc9d,var(--accent))}
+pre{white-space:pre-wrap;font:inherit;line-height:1.9;color:#dde8e0}
+#status{font-size:14px;color:var(--accent);min-height:25px}
+footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid var(--line)}
+@media(max-width:800px){
+.grid{grid-template-columns:1fr}
+.metrics{grid-template-columns:repeat(2,1fr)}
+h1{font-size:27px}
+header strong{font-size:16px}
+}
+</style>
+</head>
+<body>
+<header>
+<strong>KANG. / DIGITAL WORKSPACE</strong>
+<a href="index.html#portfolio">返回个人作品集 ↗</a>
+</header>
+
+<main>
+<p style="color:#baf36b">办公自动化 · 数据分析</p>
+<h1>企业智能办公工作台</h1>
+<p>将重复性数据处理转化为标准化流程。文件在浏览器本地处理；报告由统计规则生成。</p>
+
+<section class="panel">
+<h2>数据导入与处理</h2>
+<div class="toolbar">
+<input type="file" id="file" accept=".xlsx,.xls,.csv">
+<button class="primary" id="sample">加载演示数据</button>
+<button id="dedup">删除重复记录</button>
+<button id="empty">删除含空值记录</button>
+<button id="restore">恢复原始数据</button>
+<button id="export">导出 CSV</button>
+</div>
+<p id="status" role="status"></p>
+</section>
+
+<div class="metrics">
+<div class="metric"><span>数据记录</span><strong id="count">0</strong></div>
+<div class="metric"><span>字段数量</span><strong id="fields">0</strong></div>
+<div class="metric"><span>重复记录</span><strong id="duplicates">0</strong></div>
+<div class="metric"><span>空值数量</span><strong id="missing">0</strong></div>
+</div>
+
+<div class="grid">
+<section class="panel">
+<h2>数据预览</h2>
+<div class="toolbar">
+<input id="search" placeholder="搜索数据内容">
+</div>
+<div class="table-wrap">
+<table id="table"></table>
+</div>
+<p id="tableNote"></p>
+</section>
+
+<section class="panel">
+<h2>分类汇总与可视化</h2>
+<div class="toolbar">
+<label>分类 <select id="group"></select></label>
+<label>指标 <select id="value"></select></label>
+</div>
+<div id="chart"></div>
+</section>
+</div>
+
+<section class="panel">
+<h2>经营分析报告</h2>
+<div class="toolbar">
+<button class="primary" id="reportBtn">自动生成分析报告</button>
+<button id="copy">复制报告</button>
+</div>
+<pre id="report">请导入数据后生成报告。</pre>
+</section>
+</main>
+
+<footer>康子豪 · 数字化办公实践 | 本地数据处理与规则分析</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+let headers = [], rows = [], original = [];
+
+const blank = v => String(v ?? '').trim() === '';
+const rowKey = r => JSON.stringify(headers.map(h=>String(r[h]??'')));
+const numeric = v => !blank(v) && Number.isFinite(Number(String(v).replace(/,/g,'')));
+const num = v => Number(String(v).replace(/,/g,''));
+const fmt = n => n.toLocaleString('zh-CN',{maximumFractionDigits:2});
+const say = s => $('status').textContent = s;
+
+function duplicateCount(){
+  return rows.length-new Set(rows.map(rowKey)).size;
+}
+function missingCount(){
+  return rows.reduce((n,r)=>n+headers.filter(h=>blank(r[h])).length,0);
+}
+
+function load(data){
+  if(!data.length){say('未发现数据记录');return;}
+  headers=[...new Set(data.flatMap(Object.keys))];
+  original=data.map(r=>({...r}));
+  rows=original.map(r=>({...r}));
+  $('search').value='';
+  for(const id of ['group','value']){
+    const s=$(id);s.replaceChildren();
+    if(id==='value')s.add(new Option('记录数量','__count'));
+    headers.forEach(h=>{
+      if(id==='group'||rows.some(r=>numeric(r[h])))
+        s.add(new Option(h,h));
+    });
+  }
+  $('report').textContent='请点击自动生成分析报告。';
+  render();
+}
+
+function render(){
+  $('count').textContent=rows.length;
+  $('fields').textContent=headers.length;
+  $('duplicates').textContent=duplicateCount();
+  $('missing').textContent=missingCount();
+  renderTable();renderChart();
+}
+
+function renderTable(){
+  const t=$('table');t.replaceChildren();
+  const head=t.createTHead().insertRow();
+  headers.forEach(h=>{
+    const th=document.createElement('th');
+    th.textContent=h;head.append(th);
+  });
+  const q=$('search').value.trim().toLowerCase();
+  const filtered=rows.filter(r=>headers.some(h=>
+    String(r[h]??'').toLowerCase().includes(q)));
+  const body=t.createTBody();
+  filtered.slice(0,500).forEach(r=>{
+    const tr=body.insertRow();
+    headers.forEach(h=>tr.insertCell().textContent=r[h]??'');
+  });
+  $('tableNote').textContent=`匹配 ${filtered.length} 条记录，最多预览500条。`;
+}
+
+function summary(){
+  const g=$('group').value,v=$('value').value;
+  const result=new Map();
+  rows.forEach(r=>{
+    const key=blank(r[g])?'未填写':String(r[g]);
+    const value=v==='__count'?1:numeric(r[v])?num(r[v]):0;
+    result.set(key,(result.get(key)||0)+value);
+  });
+  return [...result].sort((a,b)=>b[1]-a[1]);
+}
+
+function renderChart(){
+  const c=$('chart');c.replaceChildren();
+  const data=summary();
+  const max=Math.max(1,...data.map(d=>Math.abs(d[1])));
+  data.slice(0,15).forEach(([name,value])=>{
+    const item=document.createElement('div');item.className='bar-row';
+    const label=document.createElement('div');label.className='bar-label';
+    const a=document.createElement('span');a.textContent=name;
+    const b=document.createElement('strong');b.textContent=fmt(value);
+    label.append(a,b);
+    const track=document.createElement('div');track.className='track';
+    const bar=document.createElement('div');bar.className='bar';
+    bar.style.width=Math.abs(value)/max*100+'%';
+    if(value<0)bar.style.background='#e77e78';
+    track.append(bar);item.append(label,track);c.append(item);
+  });
+}
+
+$('file').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  if(!window.XLSX){say('Excel解析组件未加载，请检查网络。');return;}
+  try{
+    const buffer=await file.arrayBuffer();
+    const book=XLSX.read(buffer,{type:'array'});
+    const data=XLSX.utils.sheet_to_json(book.Sheets[book.SheetNames[0]],{defval:''});
+    load(data);
+    if(data.length)say('已导入：'+file.name+' · 首个工作表');
+  }catch(err){say('读取失败，请检查文件格式。');}
+};
+
+$('sample').onclick=()=>{
+  const data=[];
+  for(let i=1;i<=13;i++){
+    data.push({
+      '机构':'示例机构 '+String(i).padStart(2,'0'),
+      '区域':['中心','东部','西部','南部','北部'][i%5],
+      '目标':100+i*12,
+      '实际完成':85+i*13+(i%3)*8,
+      '项目数量':8+i,
+      '月份':'12月'
+    });
+  }
+  data.push({...data[0]});
+  load(data);
+  $('group').value='区域';
+  $('value').value='实际完成';
+  renderChart();
+  say('已加载模拟经营数据，包含1条重复记录。');
+};
+
+$('dedup').onclick=()=>{
+  const before=rows.length,seen=new Set();
+  rows=rows.filter(r=>{
+    const k=rowKey(r);
+    if(seen.has(k))return false;
+    seen.add(k);return true;
+  });
+  render();say(`已删除 ${before-rows.length} 条重复记录。`);
+};
+
+$('empty').onclick=()=>{
+  const before=rows.length;
+  rows=rows.filter(r=>headers.every(h=>!blank(r[h])));
+  render();say(`已删除 ${before-rows.length} 条含空值记录。`);
+};
+
+$('restore').onclick=()=>{
+  rows=original.map(r=>({...r}));render();say('已恢复原始数据。');
+};
+
+$('search').oninput=renderTable;
+$('group').onchange=renderChart;
+$('value').onchange=renderChart;
+
+$('reportBtn').onclick=()=>{
+  if(!rows.length){say('请先导入数据。');return;}
+  const data=summary();
+  const v=$('value').value==='__count'?'记录数量':$('value').value;
+  const total=data.reduce((s,d)=>s+d[1],0);
+  $('report').textContent=
+`经营数据分析报告
+
+一、数据概况
+本次分析共涉及 ${rows.length} 条记录、${headers.length} 个字段。
+
+二、数据质量
+重复记录：${duplicateCount()} 条
+空值数量：${missingCount()} 个
+
+三、分类汇总
+分析维度：${$('group').value}
+分析指标：${v}
+汇总结果：${fmt(total)}
+
+${data.map(([k,n],i)=>`${i+1}. ${k}：${fmt(n)}`).join('\n')}
+
+四、管理建议
+${duplicateCount()||missingCount()?'优先清理重复及缺失记录，并核对数据完整性。':'当前未发现完全重复记录或空值。'}
+汇总值居前的分类为 ${data[0]?.[0]||'无'}，建议结合目标、资源投入及实际情况进一步分析。
+本报告由固定统计规则生成，不代表AI模型研判。`;
+};
+
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('report').textContent);say('报告已复制。');}
+  catch{say('请手动选中报告并复制。');}
+};
+
+$('export').onclick=()=>{
+  if(!rows.length){say('没有可导出数据。');return;}
+  const quote=v=>{
+    let s=String(v??'');
+    if(/^[\s]*[=+@\-\t\r]/.test(s)&&!numeric(s))s="'"+s;
+    return '"'+s.replace(/"/g,'""')+'"';
+  };
+  const csv=[headers.map(quote).join(','),
+    ...rows.map(r=>headers.map(h=>quote(r[h])).join(','))].join('\r\n');
+  const blob=new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='经营数据_处理结果.csv';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  say('已导出处理结果。');
+};
+
+$('sample').click();
+</script>
+</body>
+</html>
