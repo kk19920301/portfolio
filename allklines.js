@@ -1,0 +1,1 @@
+window.ALLKLINES={meta:{note:"公开作品使用12月31日腾讯行情示例；未采集的标的不补造历史数据"},klines:{}};
